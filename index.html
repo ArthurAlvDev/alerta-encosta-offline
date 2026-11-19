@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alerta Encosta Offline — OlacDev</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #475569; --primary: #0f766e; --border: #cbd5e1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    main { max-width: 780px; margin: 0 auto; padding: 24px 16px 48px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+    label { display: flex; gap: 10px; align-items: center; padding: 8px 0; cursor: pointer; }
+    button { background: var(--primary); color: #fff; border: 0; padding: 12px 18px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .crit { border-left: 6px solid #dc2626; }
+    .warn { border-left: 6px solid #d97706; }
+    .ok { border-left: 6px solid #16a34a; }
+    footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+    footer a { color: var(--primary); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Alerta Encosta Offline</h1>
+    <p>Checklist comunitário offline para identificar sinais de risco de deslizamento em encostas.</p>
+    <section class="card" id="signals"></section>
+    <button id="check" type="button">Avaliar Risco</button>
+    <section id="out" aria-live="polite" style="margin-top:16px;"></section>
+  </main>
+  <footer>Made by <a href="https://olacdev.com/" target="_blank" rel="noopener noreferrer">OlacDev</a></footer>
+  <script type="module">
+    import { RISK_SIGNALS, assessSlopeRisk } from './app.js';
+    const box = document.getElementById('signals');
+    box.innerHTML = RISK_SIGNALS.map((s) => `<label><input type="checkbox" value="${s.id}" /> ${s.label}</label>`).join('');
+    function run() {
+      const ids = [...box.querySelectorAll('input:checked')].map((el) => el.value);
+      const r = assessSlopeRisk(ids);
+      const cls = r.level === 'CRÍTICO' ? 'crit' : (r.level === 'ATENÇÃO' ? 'warn' : 'ok');
+      document.getElementById('out').innerHTML = `<div class="card ${cls}"><h2>Nível: ${r.level} (pontuação ${r.score})</h2><p>${r.action}</p></div>`;
+    }
+    document.getElementById('check').addEventListener('click', run);
+    run();
+  </script>
+</body>
+</html>
