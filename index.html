@@ -18,6 +18,15 @@
     footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
     footer a { color: var(--primary); font-weight: 600; text-decoration: none; }
   </style>
+  <meta name="description" content="Triagem comunitária offline de risco de deslizamento em encostas." />
+  <link rel="canonical" href="https://encosta.olacdev.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="OlacDev" />
+  <meta property="og:title" content="Alerta Encosta Offline — OlacDev" />
+  <meta property="og:description" content="Triagem comunitária offline de risco de deslizamento em encostas." />
+  <meta property="og:url" content="https://encosta.olacdev.com/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Alerta Encosta Offline","description":"Triagem comunitária offline de risco de deslizamento em encostas.","url":"https://encosta.olacdev.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (navegador)","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"author":{"@type":"Person","name":"Arthur Alves","url":"https://olacdev.com/"},"publisher":{"@type":"Organization","name":"OlacDev","url":"https://olacdev.com/"}}</script>
 </head>
 <body>
   <main>
@@ -27,7 +36,7 @@
     <button id="check" type="button">Avaliar Risco</button>
     <section id="out" aria-live="polite" style="margin-top:16px;"></section>
   </main>
-  <footer>Made by <a href="https://olacdev.com/" target="_blank" rel="noopener noreferrer">OlacDev</a> · <small class="versao-site">V 1.000.002</small></footer>
+  <footer>Made by <a href="https://olacdev.com/" target="_blank" rel="noopener noreferrer">OlacDev</a> · <small class="versao-site">V 1.001.002</small></footer>
   <script type="module">
     import { RISK_SIGNALS, assessSlopeRisk } from './app.js';
     const box = document.getElementById('signals');
